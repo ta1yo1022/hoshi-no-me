@@ -39,7 +39,7 @@ function bindPage(){
  if(page==='new'){
   const input=$('#wish-text');if(state.draft){input.value=state.draft.text;$('#category').value=state.draft.category;$('#budget').value=state.draft.budget;}
   function draft(){state.draft={text:input.value,category:$('#category').value,budget:Number($('#budget').value)};save();$('#count').textContent=input.value.length+' / 180';}
-  $('#count').textContent=input.value.length+' / 180';input.addEventListener('input',draft);$('#category').addEventListener('change',draft);$('#budget').addEventListener('change',draft);
+  $('#count').textContent=input.value.length+' / 180';input.addEventListener('input',draft);$('#category').addEventListener('change',draft);$('#budget').addEventListener('input',draft);
   $('#example-button').onclick=()=>{input.value='学校でも使えるシンプルな文具ポーチがほしい。でも、中だけは大好きな緑色にしたい。ペンが混ざらない仕切りもほしい。';draft();input.focus();};
   $('#wish-form').onsubmit=e=>{e.preventDefault();if(input.value.trim().length<8){input.setCustomValidity('ほしいものを8文字以上で教えてください。');input.reportValidity();input.setCustomValidity('');return;}draft();go('preview.html');};
  }
